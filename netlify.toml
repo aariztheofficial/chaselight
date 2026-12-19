@@ -1,0 +1,4 @@
+# The app lives in the chaselight/ subdirectory. Netlify builds from there and
+# reads the rest of its build settings from chaselight/netlify.toml.
+[build]
+  base = "chaselight"
