@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Dark is the default. Light is chosen in Settings. Values are "R G B" so Tailwind can add opacity. */
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: 11 11 13;
+    --surface: 22 22 26;
+    --line: 42 42 50;
+    --ink: 245 245 247;
+    --ink-soft: 200 202 210;
+    --ink-mute: 150 152 164;
+    --signal: 255 138 0;
+    --signal-tint: 43 29 12;
+    --accent: 255 163 51;
+    --on-signal: 26 17 0;
+    --overdue: 255 107 94;
+    --overdue-tint: 46 21 19;
+    --on-overdue: 27 7 5;
+    --paid: 61 214 140;
+    --paid-tint: 15 42 30;
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --paper: 244 245 247;
+    --surface: 255 255 255;
+    --line: 227 229 233;
+    --ink: 20 21 26;
+    --ink-soft: 63 67 80;
+    --ink-mute: 94 98 112;
+    --signal: 255 138 0;
+    --signal-tint: 255 241 222;
+    --accent: 168 86 0;
+    --on-signal: 26 17 0;
+    --overdue: 195 40 28;
+    --overdue-tint: 253 235 233;
+    --on-overdue: 255 255 255;
+    --paid: 23 116 74;
+    --paid-tint: 227 244 235;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    line-height: 1.55;
+  }
+  h1, h2, h3 { @apply font-semibold tracking-tight text-ink; }
+  a { @apply text-ink underline underline-offset-2; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-ink; }
+  input, select, textarea { color-scheme: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .card { @apply rounded-card border border-line bg-surface p-4 md:p-5; }
+  .link { @apply font-medium text-accent no-underline hover:underline; }
+  .field-label { @apply mb-1 block text-sm font-medium text-ink-soft; }
+  .field-input {
+    @apply min-h-[48px] w-full rounded-xl border border-line bg-paper px-3 text-base text-ink
+           placeholder:text-ink-mute;
+  }
+  .field-input[aria-invalid='true'] { @apply border-overdue; }
+  .field-error { @apply mt-1 text-sm text-overdue; }
+  .btn,
+  .btn-primary,
+  .btn-signal,
+  .btn-secondary,
+  .btn-danger {
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-xl px-4 text-base font-semibold
+           no-underline disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary,
+  .btn-signal { @apply bg-signal text-on-signal hover:brightness-110; }
+  .btn-secondary { @apply border border-line bg-surface text-ink hover:bg-paper; }
+  .btn-danger { @apply bg-overdue text-on-overdue hover:brightness-110; }
+  .legal h2 { @apply mt-8 text-lg; }
+  .legal h3 { @apply mt-5 text-base; }
+  .legal p, .legal li { @apply mt-2 text-ink-soft; }
+  .legal ul { @apply list-disc pl-5; }
+  .legal a { @apply font-medium text-accent underline underline-offset-2; }
+  .legal table { @apply mt-3 w-full text-left text-sm; }
+  .legal th, .legal td { @apply border-b border-line px-2 py-2 align-top; }
+  .legal th { @apply font-medium text-ink-mute; }
+  .btn-small { @apply min-h-[40px] rounded-lg px-3 text-sm; }
+  .chip {
+    @apply inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-sm font-medium text-ink-soft;
+  }
+  .chip[aria-pressed='true'] { @apply border-signal bg-signal text-on-signal; }
+}
