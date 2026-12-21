@@ -1,0 +1,16 @@
+# ChaseLight robots.txt
+User-agent: *
+Allow: /
+
+# Private areas (they need a login anyway)
+Disallow: /dashboard
+Disallow: /invoices
+Disallow: /reminders
+Disallow: /clients
+Disallow: /settings
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /forgot-password
+Disallow: /.netlify/
+
+Sitemap: https://chaselight.netlify.app/sitemap.xml
