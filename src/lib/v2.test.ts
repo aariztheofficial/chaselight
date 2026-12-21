@@ -101,7 +101,7 @@ describe('monthly chart', () => {
 describe('PDF container', () => {
   const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 0xff, 0xd9]);
   const pdf = pdfFromJpeg(jpeg, 1240, 1754, 'Invoice (INV-1)', new Date(Date.UTC(2026, 11, 19, 8, 30, 0)));
-  const text = Buffer.from(pdf).toString('latin1');
+  const text = new TextDecoder('latin1').decode(pdf);
   it('starts and ends like a PDF', () => {
     expect(text.startsWith('%PDF-1.4')).toBe(true);
     expect(text.trimEnd().endsWith('%%EOF')).toBe(true);
