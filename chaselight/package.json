@@ -1,0 +1,8 @@
+{
+  "name": "chaselight-preview-shim",
+  "private": true,
+  "description": "Builds the app at the repository root when a deploy runs from this folder. Not used by production builds.",
+  "scripts": {
+    "build": "cd .. && npm ci --include=dev --no-audit --no-fund && npm run build && rm -rf chaselight/dist && cp -r dist chaselight/dist"
+  }
+}
